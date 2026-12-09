@@ -1,0 +1,30 @@
+name: Agentic Studio CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run lint
+      - name: Unit Tests
+        run: npm test
+      - name: Production Build
+        run: npm run build
+      - name: Client Bundle Secret Scan
+        run: |
+          if grep -rnE "GEMINI_API_KEY|AIza[0-9A-Za-z_-]{35}|sk-[0-9A-Za-z]{20,}" dist/; then
+            echo "Secret pattern detected in client bundle!"
+            exit 1
+          fi

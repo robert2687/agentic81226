@@ -1,0 +1,6 @@
+{
+  "name": "Agentic Studio",
+  "description": "Browser-based multi-agent software engineering platform that plans, designs, architects, codes, tests, reviews, and self-heals live web applications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
